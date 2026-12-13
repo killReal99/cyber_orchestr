@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cyber Orchestrator — Product Brief</title>
+<style>
+  :root {
+    --bg: #07060a;
+    --panel: #0e0c14;
+    --ink: #f2eef8;
+    --muted: #9a92a8;
+    --magenta: #ff2d95;
+    --pink: #ff6ec7;
+    --green: #39ff14;
+    --cyan: #3de7ff;
+    --line: #2a2038;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "IBM Plex Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(255,45,149,.18), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgba(57,255,20,.08), transparent 50%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .noise {
+    pointer-events: none;
+    position: fixed; inset: 0; opacity: .05; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  header.hero {
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, rgba(255,45,149,.12), rgba(14,12,20,.9) 40%, rgba(57,255,20,.06));
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    padding: 1.75rem 1.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .badge {
+    display: inline-block;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(57,255,20,.45);
+    padding: .25rem .55rem;
+    margin-bottom: .85rem;
+  }
+  h1 {
+    margin: 0 0 .6rem;
+    font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+    line-height: 1.15;
+    color: var(--pink);
+    text-shadow: 0 0 24px rgba(255,45,149,.35);
+  }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0; }
+  nav.toc {
+    display: flex; flex-wrap: wrap; gap: .4rem;
+    margin: 1rem 0 1.75rem;
+  }
+  nav.toc a {
+    color: var(--cyan);
+    text-decoration: none;
+    font-size: .78rem;
+    border: 1px solid rgba(61,231,255,.3);
+    padding: .28rem .5rem;
+  }
+  nav.toc a:hover { background: rgba(61,231,255,.1); }
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--magenta);
+    padding: 1.1rem 1.15rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  section h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.05rem;
+    color: var(--green);
+    letter-spacing: .04em;
+  }
+  p { margin: 0 0 .75rem; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: .2rem 0 .4rem 1.1rem; padding: 0; }
+  li { margin: .25rem 0; }
+  strong { color: var(--pink); font-weight: 650; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+    margin: .4rem 0 .2rem;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: .45rem .55rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { color: var(--cyan); background: rgba(61,231,255,.06); font-weight: 600; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  .pill {
+    font-size: .75rem;
+    padding: .25rem .55rem;
+    border: 1px solid rgba(255,45,149,.4);
+    color: var(--pink);
+  }
+  .pill.g { border-color: rgba(57,255,20,.4); color: var(--green); }
+  .pill.c { border-color: rgba(61,231,255,.4); color: var(--cyan); }
+  footer {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: .8rem;
+    border-top: 1px dashed var(--line);
+    padding-top: .8rem;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 1.1rem .85rem 3rem; }
+    th, td { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">Product Brief · final · Capri palette</div>
+    <h1>Cyber Orchestrator</h1>
+    <p><strong>KAPRI</strong> — Knowledge-Assisted Portable Reasoning Instrument.</p>
+    <p class="lede">Карманный комплексный стенд инженера по безопасности встраиваемых систем — Kali-like, локальные нейросети, память, голос, web-конфиг, автономия. Отличие — комплексность, не гонка с HackRF в RF.</p>
+    <div class="pill-row">
+      <span class="pill">magenta / pink</span>
+      <span class="pill g">neon green</span>
+      <span class="pill c">cyan</span>
+      <span class="pill">XX.YY.ZZ</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Содержание">
+    <a href="#summary">Summary</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#different">Different</a>
+    <a href="#who">Who</a>
+    <a href="#success">Success</a>
+    <a href="#scope">Scope</a>
+    <a href="#vision">Vision</a>
+    <a href="#assumptions">Assumptions</a>
+    <a href="#questions">Open Q</a>
+  </nav>
+
+  <section id="summary">
+    <h2>Executive summary</h2>
+    <p><strong>Cyber Orchestrator</strong> — компактный программно-аппаратный прототип. Стягивает полевой Kali-like стенд, локальных ассистентов (код, security research, U-Boot/ОС), общую память, голос, web-конфиг, провод + Wi‑Fi, ~2 ч автономии и возможность интеграции с peer-устройствами вроде Flipper.</p>
+    <p>Первые сборки — на имеющемся железе (Orange Pi 5/5 Plus, ESP32-C6/P4, VisionFive 2, Lichee Pi 4A, ELBEAR), DIY, эстетика <strong>Капри</strong> (Edgerunners 2). Платформа не заморожена: позже сравнение рынка HW. Версии <strong>XX.YY.ZZ</strong>. Сейчас личный продукт; позже — шаринг с коллегами.</p>
+  </section>
+
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>Инженер по безопасности встраиваемых систем работает с ADAS/ECU, авто, ПЛК, РЗА, медиапанелями через разрозненный арсенал (ноутбук/Kali, Flipper, прочее). Нет единого карманного места с стендом, ассистентами, конфигом, автономией и памятью о пользователе.</p>
+    <p>Боль: убрать трение цикла «подойти → подключиться → исследовать/отладить/код» и переиспользовать уже имеющиеся SBC/MCU.</p>
+  </section>
+
+  <section id="solution">
+    <h2>Solution</h2>
+    <p>Карманный HW+SW прототип: SBC/MCU + экран + корпус + батарея; DIY-пайка ок. Инвентарь — стартовый пул; при более сильном HW на рынке — берём его (<code>XX</code>).</p>
+    <table>
+      <thead><tr><th>Плата</th><th>Класс</th><th>Заметка</th></tr></thead>
+      <tbody>
+        <tr><td>Orange Pi 5</td><td>SBC ARM</td><td>Запасной кандидат</td></tr>
+        <tr><td>Orange Pi 5 Plus</td><td>SBC ARM</td><td><strong>Host первых сборок</strong> (больше ОЗУ)</td></tr>
+        <tr><td>ESP32-C6 + ESP32-P4</td><td>MCU / Wi‑Fi</td><td>Периферия, голос, radio</td></tr>
+        <tr><td>VisionFive 2</td><td>RISC-V</td><td>Эксперимент / alt host</td></tr>
+        <tr><td>Lichee Pi 4A</td><td>RISC-V</td><td>Ещё один compute</td></tr>
+        <tr><td>ELBEAR (MIK32 АМУР)</td><td>MCU debug</td><td>Низкий уровень</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Провод + Wi‑Fi (провод: Flipper, ПК, автомобиль); ~2 ч батарея; Kali-like</li>
+      <li>Интеграция с Flipper как peer (не «Flipper внутри»)</li>
+      <li>Локальные NN: код / security research (unrestricted, только onboard) / boot-OS</li>
+      <li>Облачные NN через API по Wi‑Fi — с ограничениями провайдера</li>
+      <li>Память: скилы, профиль по запросу, контекст проектов; голос (понимает + отвечает); web UI</li>
+      <li>Палитра Капри: magenta/pink, neon green, cyan, чёрный; glitch/geometry</li>
+    </ul>
+  </section>
+
+  <section id="different">
+    <h2>What makes it different</h2>
+    <p>Не пентест-ноут, не замена Flipper, не «HackRF меньше». Край — <strong>комплексность одного устройства</strong>. HackRF — ориентир RF-поля, не цель обогнать в анализе радио.</p>
+  </section>
+
+  <section id="who">
+    <h2>Who it serves</h2>
+    <p><strong>Сейчас:</strong> Кирилл — DIY, ADAS/ECU/ПЛК/РЗА/медиапанели, хочет персонализацию.</p>
+    <p><strong>Позже:</strong> коллеги (шаринг созревшего прототипа).</p>
+  </section>
+
+  <section id="success">
+    <h2>Success criteria (v1)</h2>
+    <ul>
+      <li>Сборка из инвентаря + экран/батарея/корпус; роли плат; DIY задокументирован; <code>XX</code></li>
+      <li>Kali-like <code>YY.ZZ</code>; провод + Wi‑Fi; ~2 ч автономии</li>
+      <li>Web-конфиг; путь интеграции с Flipper; ≥2 из 3 нейросетей</li>
+      <li>Memory-слой (минимум одна роль); голос: понимает + отвечает</li>
+      <li>Читаемый Капри-вайб</li>
+    </ul>
+  </section>
+
+  <section id="scope">
+    <h2>Scope</h2>
+    <p><strong>В v1:</strong> HW из инвентаря, анализ рынка плат, Kali-like, peer-интеграция, web UI, 3 роли NN, память, голосовой каркас, цели embedded, эстетика Капри, <strong>анализ аналогов</strong>.</p>
+    <p><strong>Вне v1:</strong> шаринг с коллегами, зрелая персонализация, полный hands-free, промдизайн/серия, юррамка unrestricted-модели, HW upgrade path.</p>
+  </section>
+
+  <section id="vision">
+    <h2>Vision</h2>
+    <p>Личный DIY-стенд с характером Капри: учится пользователю, говорит, растёт <code>XX.YY.ZZ</code>, меняет железо при лучшем варианте, не меняя идею — и со временем делится с коллегами.</p>
+  </section>
+
+  <section id="assumptions">
+    <h2>Assumptions</h2>
+    <table>
+      <thead><tr><th>#</th><th>Допущение</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>Первые сборки — Orange Pi 5 Plus + ESP32</td></tr>
+        <tr><td>A2</td><td>~2 ч ≈ 1.5–2.5 ч смешанной нагрузки</td></tr>
+        <tr><td>A3</td><td>Голос v1 = понимает + отвечает; глубина позже</td></tr>
+        <tr><td>A4</td><td>Край = комплексность; HackRF ориентир; Flipper = интеграция</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="questions">
+    <h2>Open questions</h2>
+    <table>
+      <thead><tr><th>#</th><th>Вопрос</th><th>Когда</th></tr></thead>
+      <tbody>
+        <tr><td>Q1</td><td><strong>Решено:</strong> Orange Pi 5 Plus</td><td>Смена XX</td></tr>
+        <tr><td>Q2</td><td><strong>Решено:</strong> провод под Flipper / ПК / авто</td><td>BOM / pinout</td></tr>
+        <tr><td>Q3</td><td><strong>Решено:</strong> скилы + профиль по запросу + контекст проектов</td><td>Memory design</td></tr>
+        <tr><td>Q4</td><td><strong>Решено:</strong> unrestricted только локально; облако через API с лимитами провайдера</td><td>—</td></tr>
+        <tr><td>Q5</td><td>Анализ аналогов — отложен задачей</td><td>Перед PRD</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Canonical: brief-cyber-orchestr.md · status final · 2026-12-13 · Cyber Orchestrator
+  </footer>
+</div>
+</body>
+</html>
